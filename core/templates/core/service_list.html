@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Услуги</h2>
+<div class="row">
+{% for service in services %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100"><div class="card-body">
+            <h5>{{ service.name }}</h5>
+            <p>{{ service.description }}</p>
+            <p><strong>{{ service.price }} ₽</strong></p>
+            <a href="{% url 'create_booking' service.id %}" class="btn btn-success">Забронировать</a>
+        </div></div>
+    </div>
+{% empty %}<p>Услуг нет.</p>{% endfor %}
+</div>
+{% endblock %}
